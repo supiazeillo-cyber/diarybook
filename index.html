@@ -907,6 +907,30 @@ button:disabled,input:disabled{opacity:.4;cursor:default}
 .lgbox .lgtot3 b:last-of-type{font-size:13.5px}
 .lgbox .lgsub{font-size:10px;letter-spacing:.12em;color:var(--soft);margin-top:3px}
 .wamt span,.mamt span{display:inline}
+
+/* Day 2페이지: 왼쪽 = 일정·할 일·가계부·사진, 오른쪽 = Log·Notes */
+.dmid2{flex:1 1 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;min-height:0}
+.dmid2 .dcol{display:flex;flex-direction:column;min-height:0}
+.dmid2 .dcol > .fld:first-child{border-bottom:var(--hair) solid var(--line)}
+.dmid2 .lfld{flex:1.2 1 0;border-bottom:0}
+.dphw{flex:1 1 0;min-height:0;display:flex;align-items:center;padding:8px 0 10px;border-bottom:var(--hair) solid var(--line)}
+.dphw .dlp{width:100%;height:100%;max-height:100%;aspect-ratio:auto;margin:0}
+.dlog{flex:1 1 0;display:flex;flex-direction:column;min-height:0;border-bottom:1px solid var(--line)}
+.dlog > .fld{border-bottom:0}
+.single .dmid2{flex:none}
+.single .dmid2 .fld{min-height:120px}
+.single .dphw{flex:none;height:200px}
+.single .dlog{flex:none;min-height:60vh}
+@media (max-width:520px){.single .dmid2{grid-template-columns:minmax(0,1fr);gap:0}}
+
+.dmid2{grid-template-rows:minmax(0,1fr) minmax(0,1.3fr);row-gap:0}
+.dcell{display:flex;flex-direction:column;min-height:0}
+.dcell > .fld{flex:1 1 0;border-bottom:0}
+.dmid2 .dtop1{border-bottom:var(--hair) solid var(--line)}
+.dmid2 .dphw{border-bottom:0;padding:8px 0}
+.dmid2 .lfld{flex:1 1 0}
+.single .dmid2{grid-template-rows:auto auto}
+.single .dcell{min-height:150px}
 </style>
 
 <div class="desk" id="desk">
@@ -1278,7 +1302,7 @@ async function loadAll(){
 }
 function monthsFor(){const s=[],add=ym=>{if(!s.includes(ym))s.push(ym);};const t=todayStr().slice(0,7);
   if(view==="month")add(cursor.slice(0,7));
-  else if(view==="day"){add(cursor.slice(0,7));add(addDays(cursor,1).slice(0,7));}
+  else if(view==="day")add(cursor.slice(0,7));
   else if(view==="week"){const a=weekStart(cursor);add(a.slice(0,7));add(addDays(a,6).slice(0,7));}
   else if(view==="habit"){const y=habitSel?habitYear:+habitYM.slice(0,4);if(!habitSel)add(habitYM);if(String(y)===t.slice(0,4))add(t);
     for(let m=12;m>=1;m--){const ym=y+"-"+String(m).padStart(2,"0");if(ym<=t)add(ym);}}
@@ -1816,7 +1840,7 @@ function lgFoot(o){return`<span>수입 <b class="inc">${won(o.inc)}</b></span><s
 function ledgerHTML(k){const kf=k;
   const rows=lgRows(k).map((l,i)=>{const r=lgParse(l);
     return`<div class="lgr${r.inc?" inc":""}"><input class="lgn" data-lgn="${kf}|${i}" value="${esc(r.name)}" placeholder="내용" enterkeyhint="done" aria-label="내용"><input class="lga" data-lga="${kf}|${i}" value="${r.amt?won(r.amt):""}" placeholder="0" inputmode="numeric" enterkeyhint="done" aria-label="금액"><button class="lgt lgk" data-lgt="${kf}|${i}|i" aria-label="지출/수입" title="지출/수입">${r.inc?"수":"지"}</button>${r.inc?'<span></span>':`<button class="lgt" data-lgt="${kf}|${i}|e" aria-label="필수/선택">${r.e||"·"}</button>`}<button class="lgt" data-lgt="${kf}|${i}|y" aria-label="고정/변동">${r.y||"·"}</button><button class="gx" data-lgdel="${kf}|${i}" aria-label="삭제">×</button></div>`;}).join("");
-  return`<div class="fld lfld" style="flex:1 1 0"><label>${lbl(k,LEDG,"가계부")}</label><div class="lgl">${rows}<div class="lgr add"><span class="plus">+</span><input class="lgn" data-lgadd="${kf}" placeholder="지출 추가 (예: 점심 8000 · 수입은 +월급 3000000)" enterkeyhint="done" aria-label="지출 또는 수입 추가"></div></div><div class="lgsum" data-lgsum="${kf}">${lgFoot(lgDayTot(k))}</div></div>`;}
+  return`<div class="fld lfld" style="flex:1 1 0"><label>${lbl(k,LEDG,"가계부")}</label><div class="lgl">${rows}<div class="lgr add"><span class="plus">+</span><input class="lgn" data-lgadd="${kf}" placeholder="지출 추가 · 수입은 앞에 +" enterkeyhint="done" aria-label="지출 또는 수입 추가"></div></div><div class="lgsum" data-lgsum="${kf}">${lgFoot(lgDayTot(k))}</div></div>`;}
 function lgTot(a,b){const o={inc:0,exp:0,E:0,C:0,Y:0,N:0,IY:0,IN:0};for(let d=a;d<=b;d=addDays(d,1))for(const l of lgRows("diary:"+d)){const r=lgParse(l),v=+r.amt||0;if(!v)continue;
     if(r.inc){o.inc+=v;if(r.y)o["I"+r.y]+=v;}else{o.exp+=v;if(r.e)o[r.e]+=v;if(r.y)o[r.y]+=v;}}return o;}
 function lgBox(a,b,cls){const o=lgTot(a,b),row=(x,y)=>`<span>${x}</span><b>${won(y)}</b>`,df=o.inc-o.exp;
@@ -1835,18 +1859,21 @@ function bindLedger(){
   for(const b of document.querySelectorAll("[data-lgdel]"))b.onclick=()=>{const[k,i]=b.dataset.lgdel.split("|");const a=L(k);a.splice(+i,1);put(k,a);draw();};
   for(const el of document.querySelectorAll("[data-lgadd]")){const add=()=>{const v=el.value.trim();if(!v)return;el.value="";const k=el.dataset.lgadd;const r=lgParse(v);if(!r.inc&&!r.e)r.e="E";if(!r.y)r.y="N";const a=L(k);a.push(lgLine(r));put(k,a);draw();const n=document.querySelector(`[data-lgadd="${k}"]`);if(n)n.focus();};
     el.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();add();}};el.onblur=add;}}
-function dayPage(d,right){
-  const k="diary:"+d,t=parse(d),dn=store.notes.filter(x=>x.date===d);
-  const head=`<h1>${t.getMonth()+1}.${t.getDate()}</h1><span class="sub">${DOW[dowIdx(d)]} · ${t.getFullYear()}</span>${right?`${vslot()}${etlBtn(d)}${navHTML()}`:""}`;
-  if(!store.diary[d])return page(head,`<div style="display:grid;place-items:center;align-content:center;gap:10px"><p class="muted">이 날짜의 Diary 페이지가 없어요.</p><button class="mk-one" data-create="diary|${d}">이 날짜 페이지 만들기</button></div>`,"");
-  const body=`<div class="dday">
+function dayPages(){
+  const d=cursor,k="diary:"+d,t=parse(d),dn=store.notes.filter(x=>x.date===d);
+  const headL=`<h1>${t.getMonth()+1}.${t.getDate()}</h1><span class="sub">${DOW[dowIdx(d)]} · ${t.getFullYear()}</span>`;
+  const headR=`${vslot()}${etlBtn(d)}${navHTML()}`;
+  if(!store.diary[d]){const msg=`<div style="display:grid;place-items:center;align-content:center;gap:10px"><p class="muted">이 날짜의 Diary 페이지가 없어요.</p><button class="mk-one" data-create="diary|${d}">이 날짜 페이지 만들기</button></div>`;
+    return[page(headL,msg,""),page(headR,"<div></div>","")];}
+  const left=`<div class="dday">
     <div class="dsl sleeprow"><label class="sc"><span class="lh">${lbl(k,"Wake Up","Wake")}</span><input data-field="${k}|Wake Up" value="${esc(val(k,"Wake Up"))}" placeholder="07:00" inputmode="numeric" aria-label="Wake Up"></label><label class="sc"><span class="lh">${lbl(k,"In Bed","In Bed")}</span><input data-field="${k}|In Bed" value="${esc(val(k,"In Bed"))}" placeholder="23:30" inputmode="numeric" aria-label="In Bed"></label><span class="slp" data-hrs="${k}" title="수면 시간">${sleepH(k)}</span>${habitDots(d)}</div>
-    <div class="dmid"><div class="dcol">${gOn()?gEvBlock(d,1):fld(k,"Event","Event",1)}<div class="fld" style="flex:1.25 1 0"><label>${lbl(k,"To do","To do")}</label>${goalHTML(k,"To do","할 일 추가")}</div></div>${ledgerHTML(k)}</div>
-    <div class="dlow">${fld(k,"Log","Log",1)}${PHOTOS?photoBox(d,"dph dlp"):""}</div>
+    <div class="dmid2"><div class="dcell dtop1">${gOn()?gEvBlock(d,1):fld(k,"Event","Event",1)}</div><div class="dcell dtop1">${PHOTOS?`<div class="dphw">${photoBox(d,"dph dlp")}</div>`:""}</div><div class="dcell"><div class="fld" style="flex:1 1 0"><label>${lbl(k,"To do","To do")}</label>${goalHTML(k,"To do","할 일 추가")}</div></div><div class="dcell">${ledgerHTML(k)}</div></div>
+  </div>`;
+  const right=`<div class="dday">
+    <div class="dlog">${fld(k,"Log","Log",1)}</div>
     ${USE.notes?`<div class="dnrow" data-dnrow><div class="dnb"><span class="label" style="display:flex;align-items:center;gap:8px">Notes<button class="nplus" data-nnew="${d}" aria-label="이 날 노트 추가">+</button></span><div class="dnotes">${dn.length?dn.map(x=>`<button data-note="${x.id}">${esc(x.tag)} · ${esc(x.name)}</button>`).join(""):'<span class="muted">이 날 쓴 노트가 없어요.</span>'}</div></div></div>`:""}
   </div>`;
-  return page(head,body,right?`<span></span><span>${t.getFullYear()}</span>`:`<span>${d.replace(/-/g,".")}</span><span></span>`);}
-function dayPages(){const d=cursor;return[dayPage(d,false),dayPage(addDays(d,1),true)];}
+  return[page(headL,left,`<span></span><span></span>`),page(headR,right,`<span></span><span>${d.replace(/-/g,".")}.</span>`)];}
 
 /* ===================== NOTES ===================== */
 let notesCat=null,notesTotal=1,notesYear=new Date().getFullYear(),notesYM=todayStr().slice(0,7);
@@ -2012,7 +2039,7 @@ function draw(anim){
   document.documentElement.classList.toggle("single",single());
   for(const b of document.querySelectorAll("#tabs [data-v]"))b.setAttribute("aria-pressed",b.dataset.v===view);
   if(view==="notes"&&notesCat&&!$("pl").querySelector(".pb")){$("pl").innerHTML=page("","","");}
-  if(gOn()&&(view==="month"||view==="week"||view==="day")){const c0=view==="week"?weekStart(cursor):cursor;gNeed(view==="week"?[c0,addDays(c0,6)]:view==="day"?[c0,addDays(c0,1)]:[c0]);}
+  if(gOn()&&(view==="month"||view==="week"||view==="day")){const c0=view==="week"?weekStart(cursor):cursor;gNeed(view==="week"?[c0,addDays(c0,6)]:[c0]);}
   const[l,r]=spreadPages();$("pl").innerHTML=l;$("pr").innerHTML=r;
   if(single()){$("pl").classList.toggle("hide",side===1);$("pr").classList.toggle("hide",side===0);}else{$("pl").classList.remove("hide");$("pr").classList.remove("hide");}
   if(single()&&side===0&&!$("pl").querySelector(".nav")){$("pl").querySelector(".ph").insertAdjacentHTML("beforeend",navHTML());}
@@ -2071,7 +2098,7 @@ function move(n){
   else{const d=parse(cursor);
     if(view==="year")cursor=(d.getFullYear()+n)+"-01-01";
     else if(view==="month")cursor=fmt(new Date(d.getFullYear(),d.getMonth()+n,1));
-    else cursor=addDays(cursor,view==="week"?7*n:view==="day"?2*n:n);
+    else cursor=addDays(cursor,view==="week"?7*n:n);
     side=n>0?0:(single()?1:0);draw(n);}
 }
 /* 새 노트: 제목 · 날짜 · 태그로 옵시디언 Notes 폴더에 바로 만들고, 본문 쓰기 창을 열어요 */
