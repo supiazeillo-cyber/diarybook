@@ -845,6 +845,68 @@ button:disabled,input:disabled{opacity:.4;cursor:default}
 *{scrollbar-width:none}
 *::-webkit-scrollbar{display:none;width:0;height:0}
 .wph.has,.wph{border:0!important}
+
+/* Day: 하루 한 페이지 */
+.dday{display:flex;flex-direction:column;min-height:0;height:100%}
+.dsl.sleeprow{flex:none;padding:6px 0 8px;border-bottom:1px solid var(--line);gap:4px 18px}
+.dsl .dhd{margin-left:auto;display:flex;gap:2px 4px;align-items:center}
+.dsl .dhd .dot{margin-right:4px}
+.dmid{flex:1.3 1 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;min-height:0;border-bottom:1px solid var(--line)}
+.dmid .dcol > .fld:first-child{border-bottom:var(--hair) solid var(--line)}
+.dlow{flex:1 1 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;min-height:0;border-bottom:1px solid var(--line);padding:0 0 8px}
+.dlow > .fld{border-bottom:0}
+.dlow .dlp{width:100%;height:auto;max-height:100%;aspect-ratio:4/3;align-self:center;margin-top:8px}
+.dday .dnrow{flex:none;border-bottom:0}
+.lfld{display:flex;flex-direction:column;min-height:0;border-bottom:0}
+.lgl{flex:1 1 0;min-height:0;overflow:auto}
+.lgr{display:grid;grid-template-columns:minmax(0,1fr) 5.6em 20px 20px 16px;gap:4px;align-items:center;border-bottom:var(--hair) solid var(--line);min-height:28px}
+.lgr.add{grid-template-columns:14px minmax(0,1fr);border-bottom:0}
+.lgr.add .plus{color:var(--soft);text-align:center}
+.lgr input{border:0;background:transparent;font:inherit;font-size:13px;padding:3px 0;min-width:0;width:100%;color:var(--ink)}
+.lgr input:focus{outline:none;background:color-mix(in srgb,var(--point) 4%,var(--bg))}
+.lgr .lga{text-align:right;font-variant-numeric:tabular-nums}
+.lgt{font-size:10.5px;line-height:1;height:18px;padding:0;border:var(--hair) solid var(--line);border-radius:3px;color:var(--soft);background:transparent}
+.lgt:hover{border-color:var(--ink);color:var(--ink)}
+.lgr .gx{color:var(--soft);font-size:15px;opacity:.45;padding:0}
+.lgsum{flex:none;text-align:right;font-size:13px;border-top:1px solid var(--ink);padding:5px 0 8px;font-variant-numeric:tabular-nums}
+.lgsum b{font-weight:600;margin-left:6px}
+.single .dday{height:auto;overflow:visible}
+.single .pb:has(.dday){overflow:auto}
+.single .dmid,.single .dlow{flex:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.single .dmid .fld{min-height:110px}
+.single .dlow .fld{min-height:130px}
+.single .lgl{max-height:none}
+@media (max-width:520px){.single .dmid{grid-template-columns:minmax(0,1fr);gap:0}.single .lfld{border-top:var(--hair) solid var(--line)}}
+
+/* 가계부 합계 (Week · Month) */
+.lgbox{display:grid;align-content:start;gap:3px;font-size:11.5px;min-width:0}
+.lgbox .lgtot{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.lgbox .lgtot b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.lgbox .lgkv{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:0 6px;color:var(--soft)}
+.lgbox .lgkv b{font-weight:500;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;padding-right:4px}
+.wbox.goals{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr)}
+.wcol.dense .wbox.goals{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr)}
+.wlg{border-left:var(--hair) solid var(--faint);padding-left:12px}
+.wlg .lgkv{grid-template-columns:auto minmax(0,1fr)}
+.wamt{display:block;font-style:normal;font-size:9.5px;color:var(--soft);margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mamt{position:absolute;right:5px;bottom:3px;font-style:normal;font-size:9.5px;line-height:1;color:var(--soft);font-variant-numeric:tabular-nums;pointer-events:none;background:color-mix(in srgb,var(--bg) 85%,transparent);padding:1px 2px;z-index:2}
+.mcell.hasph .mamt{color:#fff;background:rgba(0,0,0,.35)}
+.mlg{border-top:var(--hair) solid var(--faint);padding-top:6px}
+.single .wbox.goals{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.single .wlg{grid-column:1 / -1;border-left:0;padding-left:0;border-top:var(--hair) solid var(--faint);padding-top:6px}
+
+
+.lgr{grid-template-columns:minmax(0,1fr) 5.6em 20px 20px 20px 16px}
+.lgr.inc .lga,.lgbox .inc,.lgsum .inc,.wamt .inc,.mamt .inc{color:var(--point)}
+.lgr.inc .lga::placeholder{color:var(--point)}
+.lgt.lgk{color:var(--ink)}
+.lgr.inc .lgk{border-color:var(--point);color:var(--point)}
+.lgsum{display:flex;justify-content:flex-end;gap:14px}
+.lgbox .lgtot3{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 8px;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.lgbox .lgtot3 b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.lgbox .lgtot3 b:last-of-type{font-size:13.5px}
+.lgbox .lgsub{font-size:10px;letter-spacing:.12em;color:var(--soft);margin-top:3px}
+.wamt span,.mamt span{display:inline}
 </style>
 
 <div class="desk" id="desk">
@@ -1023,8 +1085,10 @@ const OBS={server:"Google Drive",
   notes:"1Py8awfZ9xp0vD0OV5dN5qA8hWFCXNz6Q",
   photos:"1OWC9HPAcgBJpb6ua0Qv0V7SFynKUPs6s",
   path:"10_옵시디언/SUPIA/30_Planner/00_DiaryBook"};
-const DSEC=["Morning Note","Event","To do","Log","Joy","Reset","Tomorrow","Sleep Journal","Comment","Body"];
-const PSEC=["Goal","Period Log","Comment"];
+const LEDG="💰 오늘의 가계부";
+const DSEC=["Morning Note","Event","To do","Log","Joy","Reset","Tomorrow","Sleep Journal","Comment","Body",LEDG];
+const PSEC=["To do","Log","Goal","Period Log","Comment"],PCORE=["To do","Log"];
+const DCORE=["Event","To do","Log"];
 let RAW,FILES,LIST={},MLOADED=new Set(),MLOADING=new Map(),MQ=Promise.resolve(),MBUSY=0,TRASH_FAIL=0;
 function mkProxy(t,blank,re){return new Proxy(t,{get(o,k){if(typeof k==="string"&&re.test(k))return o[k]||(o[k]=blank(k));return o[k];}});}
 function resetStore(){RAW={diary:{},hlog:{},week:{},month:{}};FILES={daily:{},week:{},month:{},habits:null};LIST={};MLOADED=new Set();MLOADING=new Map();MQ=Promise.resolve();
@@ -1158,13 +1222,16 @@ function parseDaily(d,text,f){const{fm,body}=parseMd(text);const{sec,pre}=splitS
 function dailyMd(d,x,h){const F=FILES.daily[d]||{},fm=F.fm||{},done=[],half=[];
   for(const k in h){if(k==="id")continue;if(/ 절반$/.test(k)){if(h[k]==="절반"){const b=k.slice(0,-3);if(h[b]!=="__YES__"&&!half.includes(b))half.push(b);}}else if(h[k]==="__YES__")done.push(k);}
   const tags=fm.tags?fmList(fm,"tags"):["daily","diarybook"];
-  return buildMd([["date_daily",d],["wake_up",x["Wake Up"]||""],["in_bed",x["In Bed"]||""],["habits_done",done],["habits_half",half],["tags",tags]],fm,joinSec(F.pre||"",[...DSEC,"Photos"],n=>n==="Photos"?photosMd(x):toMdF(n,x[n])));}
+  return buildMd([["date_daily",d],["wake_up",x["Wake Up"]||""],["in_bed",x["In Bed"]||""],["habits_done",done],["habits_half",half],["tags",tags]],fm,joinSec(F.pre||"",[...DSEC,"Photos"].filter(n=>n==="Photos"||n===LEDG||DCORE.includes(n)||String(x[n]||"").trim()),n=>n==="Photos"?photosMd(x):toMdF(n,x[n])));}
 function weekFile(ws){return isoWeekYearOf(addDays(ws,WSTART))+"-W"+String(wno(ws,WSTART)).padStart(2,"0")+".md";}
 function isoMon(y,w){const j=new Date(y,0,4);const m=new Date(y,0,4-((j.getDay()+6)%7)+(w-1)*7);return fmt(m);}
 function parsePlan(kind,key,text,f){const{fm,body}=parseMd(text);const{sec,pre}=splitSec(body,PSEC);const R=kind==="week"?RAW.week:RAW.month;
-  const x=R[key]||(R[key]={id:key});for(const n of PSEC)x[n]=fromMdF(n,sec[n]||"");FILES[kind][key]={id:f.id,title:f.title,fm,pre};}
+  const x=R[key]||(R[key]={id:key});for(const n of PSEC)x[n]=fromMdF(n,sec[n]||"");
+  if(!x["To do"]&&x.Goal){x["To do"]=x.Goal.split("\n").map(l=>/^\s*[□▦]/.test(l)?l:"□ "+l.replace(/^\s*[-*+]\s*/,"")).join("\n");x.Goal="";}
+  if(!x.Log&&x["Period Log"]){x.Log=x["Period Log"];x["Period Log"]="";}
+  FILES[kind][key]={id:f.id,title:f.title,fm,pre};}
 function planMd(kind,key,x){const F=FILES[kind][key]||{},fm=F.fm||{};const tags=fm.tags?fmList(fm,"tags"):[kind==="week"?"weekly":"monthly","diarybook"];
-  return buildMd(kind==="week"?[["week_start",key],["tags",tags]]:[["month",key],["tags",tags]],fm,joinSec(F.pre||"",PSEC,n=>toMdF(n,x[n])));}
+  return buildMd(kind==="week"?[["week_start",key],["tags",tags]]:[["month",key],["tags",tags]],fm,joinSec(F.pre||"",PSEC.filter(n=>PCORE.includes(n)||String(x[n]||"").trim()),n=>toMdF(n,x[n])));}
 function noteSafe(s){return String(s).replace(/[\\/:*?"<>|#^\[\]]/g," ").replace(/\s+/g," ").trim().slice(0,80);}
 function parseNote(f,text){const{fm,body}=parseMd(text);const stem=f.title.replace(/\.md$/i,"");const dm=/^(\d{4}-\d{2}-\d{2})\s*(.*)$/.exec(stem);
   const date=(fmVal(fm,"date")||(dm?dm[1]:"")||String(f.mt||"")).slice(0,10);const onv=fmVal(fm,"on").toLowerCase();
@@ -1210,7 +1277,8 @@ async function loadAll(){
   restoreDrafts();
 }
 function monthsFor(){const s=[],add=ym=>{if(!s.includes(ym))s.push(ym);};const t=todayStr().slice(0,7);
-  if(view==="month"||view==="day")add(cursor.slice(0,7));
+  if(view==="month")add(cursor.slice(0,7));
+  else if(view==="day"){add(cursor.slice(0,7));add(addDays(cursor,1).slice(0,7));}
   else if(view==="week"){const a=weekStart(cursor);add(a.slice(0,7));add(addDays(a,6).slice(0,7));}
   else if(view==="habit"){const y=habitSel?habitYear:+habitYM.slice(0,4);if(!habitSel)add(habitYM);if(String(y)===t.slice(0,4))add(t);
     for(let m=12;m>=1;m--){const ym=y+"-"+String(m).padStart(2,"0");if(ym<=t)add(ym);}}
@@ -1680,12 +1748,12 @@ function bindHabitDots(){for(const c of document.querySelectorAll("[data-hm]"))c
 /* ===================== YEAR ===================== */
 function yearPages(){
   const y=parse(cursor).getFullYear(),cur=todayStr().slice(0,7);
-  const card=m=>{const ym=y+"-"+String(m+1).padStart(2,"0"),mk="month:"+ym,f=yearMode==="goal"?"Goal":"Period Log";
-    const inner=!store.month[ym]?`<div><span class="muted">페이지 없음</span> <button class="mk-one" data-create="month|${ym}">만들기</button></div>`:yearMode==="goal"?goalHTML(mk,"Goal","목표 추가",1):`<textarea class="yta" data-field="${mk}|Period Log" placeholder="—" aria-label="${MONTHS[m]} Period Log">${esc(val(mk,"Period Log"))}</textarea>`;
+  const card=m=>{const ym=y+"-"+String(m+1).padStart(2,"0"),mk="month:"+ym,f=yearMode==="goal"?"To do":"Log";
+    const inner=!store.month[ym]?`<div><span class="muted">페이지 없음</span> <button class="mk-one" data-create="month|${ym}">만들기</button></div>`:yearMode==="goal"?goalHTML(mk,"To do","할 일 추가",1):`<textarea class="yta" data-field="${mk}|Log" placeholder="—" aria-label="${MONTHS[m]} Log">${esc(val(mk,"Log"))}</textarea>`;
     return`<div class="ycard${ym===cur?" now":""}${isDirty(mk,f)?" dirty":""}"><div class="yh"><button class="ymn" data-month="${ym}" aria-label="${MONTHS[m]} 먼슬리로 이동"><b>${MONTHS[m]}</b></button><span>${String(m+1).padStart(2,"0")}</span></div><div class="yl">${inner}</div></div>`;};
   const icon=yearMode==="goal"?`<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h7" stroke="currentColor" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>`:`<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   return[
-    page(`<h1>${y}</h1><span class="sub">${yearMode==="goal"?"Goal":"Period Log"}</span>`,`<div class="ygrid">${[0,1,2,3,4,5].map(card).join("")}</div>`,`<span>${y}</span><span></span>`),
+    page(`<h1>${y}</h1><span class="sub">${yearMode==="goal"?"To do":"Log"}</span>`,`<div class="ygrid">${[0,1,2,3,4,5].map(card).join("")}</div>`,`<span>${y}</span><span></span>`),
     page(`${vslot()}${navHTML()}`,`<div class="ygrid">${[6,7,8,9,10,11].map(card).join("")}</div>`,`<span></span><span>${y}</span>`)];
 }
 
@@ -1695,14 +1763,13 @@ function monthPages(){
   const weeks=[];for(let ws=start;ws<=b;ws=addDays(ws,7))weeks.push(ws);const rows=weeks.length;
   const cell=dd=>{if(dd<a||dd>b)return`<div class="mcell out" aria-hidden="true"></div>`;const k="diary:"+dd;
     if(PHOTOS&&monthMode==="photo"){const u=photoURL(dd),k=phIds(dd).length;return`<div class="mcell ph${u||k>1?" hasph":""}${dd===t?" today":""}">${k>1?phCollage(dd):u?`<img class="mimg" src="${u}" alt="${dd} 사진" loading="lazy">`:""}<button class="n" data-day="${dd}" aria-label="${dd} 데일리로 이동">${parse(dd).getDate()}</button>${phBtn(dd)}</div>`;}
-    return`<div class="mcell${dd===t?" today":""}${isDirty(k,MONTH_FIELD)?" dirty":""}"><button class="n" data-day="${dd}" aria-label="${dd} 데일리로 이동">${parse(dd).getDate()}</button>${gOn()?`<div class="mevs">${gList(dd,"month")}</div><button class="madd" data-gnew="${dd}" aria-label="${dd} 일정 추가"></button>`:store.diary[dd]?`<textarea class="mta" ${MONTH_FIELD==="Event"?`data-mev="${k}"`:`data-field="${k}|${MONTH_FIELD}"`} aria-label="${dd} ${MONTH_FIELD}">${esc(MONTH_FIELD==="Event"?evShow(val(k,MONTH_FIELD)):val(k,MONTH_FIELD))}</textarea>`:"<span></span>"}</div>`;};
+    return`<div class="mcell${dd===t?" today":""}${isDirty(k,MONTH_FIELD)?" dirty":""}"><button class="n" data-day="${dd}" aria-label="${dd} 데일리로 이동">${parse(dd).getDate()}</button>${lgDay(dd)?`<i class="mamt">${lgDay(dd)}</i>`:""}${gOn()?`<div class="mevs">${gList(dd,"month")}</div><button class="madd" data-gnew="${dd}" aria-label="${dd} 일정 추가"></button>`:store.diary[dd]?`<textarea class="mta" ${MONTH_FIELD==="Event"?`data-mev="${k}"`:`data-field="${k}|${MONTH_FIELD}"`} aria-label="${dd} ${MONTH_FIELD}">${esc(MONTH_FIELD==="Event"?evShow(val(k,MONTH_FIELD)):val(k,MONTH_FIELD))}</textarea>`:"<span></span>"}</div>`;};
   let L="",R="";
   for(const ws of weeks){L+=`<button class="wkl" data-week="${addDays(ws,MSTART)}" aria-label="${wno(ws,MSTART)}주차">W${wno(ws,MSTART)}</button>`;for(let i=0;i<4;i++)L+=cell(addDays(ws,i));}
   const mk="month:"+ym;
   const noP=`<div><p class="muted">이 달의 Planner 페이지가 없어요.</p><button class="mk-one" data-create="month|${ym}">이 달 페이지 만들기</button></div>`;
-  const side=PHOTOS&&monthMode==="photo"
-    ?`<div class="mside" style="grid-row:1 / span ${rows};grid-column:4;grid-template-rows:auto minmax(0,1fr)"><div class="label" style="display:flex;gap:6px;align-items:center">Period Log${isDirty(mk,"Period Log")?'<span class="dot"></span>':""}</div>${store.month[ym]?`<div class="fld" style="border:0;padding:0;grid-template-rows:minmax(0,1fr)"><textarea data-field="${mk}|Period Log" placeholder="—">${esc(val(mk,"Period Log"))}</textarea></div>`:noP}</div>`
-    :`<div class="mside" style="grid-row:1 / span ${rows};grid-column:4;grid-template-rows:auto minmax(0,1fr)"><div class="label" style="display:flex;gap:6px;align-items:center">Monthly Goal${isDirty(mk,"Goal")?'<span class="dot"></span>':""}</div>${store.month[ym]?goalHTML(mk):noP}</div>`;
+  const hd=(t,f)=>`<div class="label" style="display:flex;gap:6px;align-items:center">${t}${isDirty(mk,f)?'<span class="dot"></span>':""}</div>`;
+  const side=`<div class="mside" style="grid-row:1 / span ${rows};grid-column:4;grid-template-rows:auto minmax(0,1.1fr) auto minmax(0,1fr) auto">${store.month[ym]?`${hd("To do","To do")}<div style="min-height:0;overflow:auto">${goalHTML(mk,"To do","할 일 추가")}</div>${hd("Log","Log")}<div class="fld" style="border:0;padding:0;grid-template-rows:minmax(0,1fr);min-height:0"><textarea data-field="${mk}|Log" placeholder="—" aria-label="Monthly Log">${esc(val(mk,"Log"))}</textarea></div>`:`${noP}<span></span><span></span><span></span>`}${lgBox(a,b,"mlg")}</div>`;
   return[
     page(`<h1>${MONTHS[d.getMonth()]}</h1><span class="sub">${d.getFullYear()}</span>`,
       `<div style="display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0"><div class="mdow" style="grid-template-columns:20px repeat(4,1fr)"><span></span>${MD.slice(0,4).map(x=>`<span>${x}</span>`).join("")}</div>
@@ -1720,32 +1787,66 @@ function countLogs(a,b){let n=0,days=0;for(let d=a;d<=b;d=addDays(d,1)){const c=
 function weekPages(){
   const a=weekStart(cursor),b=addDays(a,6),t=todayStr(),wkey=weekKey(a),wk="week:"+wkey,WD=rotDOW(WSTART);
   const box=i=>{const d=addDays(a,i),k="diary:"+d;const ev=val(k,"Event"),lg=val(k,"Log");const dn=store.notes.filter(x=>x.date===d);
-    return`<div class="wbox${d===t?" today":""}${isDirty(k,"Log")?" dirty":""}"><button class="d" data-day="${d}" aria-label="${d} 데일리로 이동"><b>${parse(d).getDate()}</b><span>${WD[i]}</span></button><div class="c">${gOn()?`<div class="ev gwk">${gList(d,"week")}</div>`:ev?`<div class="ev">${esc(ev)}</div>`:""}${store.diary[d]?`<textarea class="wta" data-field="${k}|Log" placeholder="—" aria-label="${d} Log">${esc(lg)}</textarea>`:'<span class="muted">—</span>'}${dn.length?`<div class="wn">${dn.map(x=>`<button data-note="${x.id}">${esc([...new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(x.tag)][0]?.segment||"")} ${esc(x.name)}</button>`).join("")}</div>`:""}</div>${PHOTOS?photoBox(d,"wph"):""}</div>`;};
-  const goals=`<div class="wbox goals"><div style="display:grid;grid-template-rows:auto minmax(0,1fr);gap:4px;min-height:0"><div style="display:flex;gap:6px;align-items:center"><span class="label">Weekly Goal</span>${isDirty(wk,"Goal")?'<span class="dot"></span>':""}</div>${wkey?goalHTML(wk):`<div><p class="muted">이 주의 Planner 페이지가 없어요.</p><button class="mk-one" data-create="week|${a}">이 주 페이지 만들기</button></div>`}</div><div class="wpl"><div style="display:flex;gap:6px;align-items:center"><span class="label">Period Log</span>${isDirty(wk,"Period Log")?'<span class="dot"></span>':""}</div>${wkey?`<textarea class="wta" data-field="${wk}|Period Log" placeholder="—" aria-label="Period Log">${esc(val(wk,"Period Log"))}</textarea>`:""}</div></div>`;
+    return`<div class="wbox${d===t?" today":""}${isDirty(k,"Log")?" dirty":""}"><button class="d" data-day="${d}" aria-label="${d} 데일리로 이동"><b>${parse(d).getDate()}</b><span>${WD[i]}</span>${lgDay(d)?`<i class="wamt">${lgDay(d)}</i>`:""}</button><div class="c">${gOn()?`<div class="ev gwk">${gList(d,"week")}</div>`:ev?`<div class="ev">${esc(ev)}</div>`:""}${store.diary[d]?`<textarea class="wta" data-field="${k}|Log" placeholder="—" aria-label="${d} Log">${esc(lg)}</textarea>`:'<span class="muted">—</span>'}${dn.length?`<div class="wn">${dn.map(x=>`<button data-note="${x.id}">${esc([...new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(x.tag)][0]?.segment||"")} ${esc(x.name)}</button>`).join("")}</div>`:""}</div>${PHOTOS?photoBox(d,"wph"):""}</div>`;};
+  const goals=`<div class="wbox goals"><div style="display:grid;grid-template-rows:auto minmax(0,1fr);gap:4px;min-height:0"><div style="display:flex;gap:6px;align-items:center"><span class="label">To do</span>${isDirty(wk,"To do")?'<span class="dot"></span>':""}</div>${wkey?goalHTML(wk,"To do","할 일 추가"):`<div><p class="muted">이 주의 Planner 페이지가 없어요.</p><button class="mk-one" data-create="week|${a}">이 주 페이지 만들기</button></div>`}</div><div class="wpl"><div style="display:flex;gap:6px;align-items:center"><span class="label">Log</span>${isDirty(wk,"Log")?'<span class="dot"></span>':""}</div>${wkey?`<textarea class="wta" data-field="${wk}|Log" placeholder="—" aria-label="Weekly Log">${esc(val(wk,"Log"))}</textarea>`:""}</div>${lgBox(a,b,"wlg")}</div>`;
   return[
     page(`<h1>Week ${wno(a,WSTART)}</h1><span class="sub">${a.slice(5).replace("-",".")} – ${b.slice(5).replace("-",".")}</span>`,`<div class="wcol">${goals}${box(0)}${box(1)}${box(2)}</div>`,`<span>${MONTHS[parse(a).getMonth()].slice(0,3)} ${parse(a).getFullYear()}</span><span></span>`),
     page(`${vslot()}${etlBtn(t>=a&&t<=b?t:a)}${navHTML()}`,`<div class="wcol">${box(3)}${box(4)}${box(5)}${box(6)}</div>`,`<span></span><span>${parse(b).getFullYear()}</span>`)];
 }
 
 /* ===================== DAY ===================== */
-function fld(key,f,t,grow,sec){return`<div class="fld${sec?" sec":""}" style="flex:${grow} 1 0"><label for="f-${f.replace(/\s/g,"")}">${lbl(key,f,t)}</label><textarea id="f-${f.replace(/\s/g,"")}" data-field="${key}|${f}" placeholder="—">${esc(val(key,f))}</textarea></div>`;}
-function dayPages(){
-  const d=cursor,k="diary:"+d,t=parse(d);
-  if(!store.diary[d]){const msg=`<div style="display:grid;place-items:center;align-content:center;gap:10px"><p class="muted">이 날짜의 Diary 페이지가 없어요.</p><button class="mk-one" data-create="diary|${d}">이 날짜 페이지 만들기</button></div>`;
-    return[page(`<h1>${t.getMonth()+1}.${t.getDate()}</h1><span class="sub">${DOW[dowIdx(d)]}</span>`,msg,""),page(`${vslot()}${navHTML()}`,"<div></div>","")];}
-  const dn=store.notes.filter(x=>x.date===d);
-  return[
-    page(`<h1>${t.getMonth()+1}.${t.getDate()}</h1><span class="sub">${DOW[dowIdx(d)]} · ${t.getFullYear()}</span>`,
-      `<div class="dgrid" style="display:flex;flex-direction:column;min-height:0">
-        <div class="dtop" style="flex:1.6 1 0"><div class="dtl"><div class="sleeprow"><label class="sc"><span class="lh">${lbl(k,"Wake Up","Wake Up")}</span><input data-field="${k}|Wake Up" value="${esc(val(k,"Wake Up"))}" placeholder="07:00" inputmode="numeric" aria-label="Wake Up"></label><label class="sc"><span class="lh">${lbl(k,"In Bed","In Bed")}</span><input data-field="${k}|In Bed" value="${esc(val(k,"In Bed"))}" placeholder="23:30" inputmode="numeric" aria-label="In Bed"></label><span class="slp" id="hrs" title="수면 시간">${sleepH(k)}</span></div>${habitStrip(d)}${fld(k,"Sleep Journal","Sleep Journal",1)}</div>${PHOTOS?photoBox(d,"dph"):""}</div>${fld(k,"Morning Note","Morning Note",.75,true)}${fld(k,"Joy","Joy",.8)}${fld(k,"Reset","Reset",.8)}${fld(k,"Tomorrow","Tomorrow",.8,true)}${fld(k,"Comment","Comment",.7,true)}</div>`,
-      `<span>${d.replace(/-/g,".")}</span><span></span>`),
-    page(`${vslot()}${etlBtn(d)}${navHTML()}`,
-      `<div class="dgrid" style="display:flex;flex-direction:column;min-height:0">
-        <div class="drow2" style="flex:2.2 1 0"><div class="dcol">${gOn()?gEvBlock(d,.75):fld(k,"Event","Event",.75)}<div class="fld" style="flex:1.35 1 0"><label>${lbl(k,"To do","To do")}</label>${goalHTML(k,"To do","할 일 추가")}</div></div>${fld(k,"Log","Log",1)}</div>
-        ${bodyFld(k,d)}
-        ${USE.notes?"":"<!--"}<div class="dnrow" data-dnrow style="flex:.95 1 0"><div class="dnb"><span class="label" style="display:flex;align-items:center;gap:8px">Notes<button class="nplus" data-nnew="${d}" aria-label="이 날 노트 추가">+</button></span><div class="dnotes">${dn.length?dn.map(x=>`<button data-note="${x.id}">${esc(x.tag)} · ${esc(x.name)}</button>`).join(""):'<span class="muted">이 날 쓴 노트가 없어요.</span>'}</div></div></div>${USE.notes?"":"-->"}</div>`,
-      `<span></span><span>${t.getFullYear()}</span>`)];
-}
+function fld(key,f,t,grow,sec){const id="f-"+(key+"-"+f).replace(/[^\w-]/g,"");return`<div class="fld${sec?" sec":""}" style="flex:${grow} 1 0"><label for="${id}">${lbl(key,f,t)}</label><textarea id="${id}" data-field="${key}|${f}" placeholder="—">${esc(val(key,f))}</textarea></div>`;}
+/* 하루 = 한 페이지. 펼친 화면은 cursor 날짜(왼쪽)와 다음 날(오른쪽). 폰은 한 장씩. */
+function habitDots(d){
+  const list=hAll().filter(h=>hVis(h)&&hStart(h)<=d);if(!list.length)return"";const k="hlog:"+d,fut=d>todayStr();
+  return`<div class="dhl dhd">${list.some(h=>isDirty(k,h.name)||isDirty(k,HALF(h)))?'<span class="dot"></span>':""}${store.hlog[d]?list.map(h=>{const st=hState(h,d);
+    return`<button class="dhi"${fut?" disabled":` data-habit="${d}|${h.id}"`} aria-pressed="${st===2}" title="${esc(h.name)}" aria-label="${esc(h.name)}">${hIco(h,st)}</button>`;}).join(""):`<button class="mk-one" data-create="hlog|${d}">Habit 만들기</button>`}</div>`;}
+/* 가계부: "- 내용 금액 `E` `N`" 한 줄에 한 건 (E 필수·C 선택 / Y 고정·N 변동) */
+function lgParse(l){let t=String(l).replace(/^\s*[-*+]\s+/,"");let e="",y="",inc=false;
+  t=t.replace(/`([Ii])`/,()=>{inc=true;return"";}).replace(/`([ECec])`/,(m,x)=>{e=x.toUpperCase();return"";}).replace(/`([YNyn])`/,(m,x)=>{y=x.toUpperCase();return"";}).trim();
+  if(/^\+/.test(t)){inc=true;t=t.replace(/^\+\s*/,"");}
+  let amt="";const m=/^(.*?)\s*(-?[\d,]+)\s*원?$/.exec(t);if(m&&/\d/.test(m[2])){amt=m[2].replace(/,/g,"");t=m[1].trim();}
+  if(inc)e="";return{name:t,amt,e,y,inc};}
+function lgLine(r){return"- "+[r.name||"",r.amt||"",r.inc?"`I`":"",!r.inc&&r.e?"`"+r.e+"`":"",r.y?"`"+r.y+"`":""].filter(Boolean).join(" ");}
+function lgRows(k){return val(k,LEDG).split("\n").filter(l=>l.trim());}
+function lgDayTot(k){const o={inc:0,exp:0};for(const l of lgRows(k)){const r=lgParse(l),v=+r.amt||0;if(r.inc)o.inc+=v;else o.exp+=v;}return o;}
+function lgSum(k){return lgDayTot(k).exp;}
+const won=n=>(+n||0).toLocaleString("ko-KR");
+function lgFoot(o){return`<span>수입 <b class="inc">${won(o.inc)}</b></span><span>지출 <b>${won(o.exp)}</b></span>`;}
+function ledgerHTML(k){const kf=k;
+  const rows=lgRows(k).map((l,i)=>{const r=lgParse(l);
+    return`<div class="lgr${r.inc?" inc":""}"><input class="lgn" data-lgn="${kf}|${i}" value="${esc(r.name)}" placeholder="내용" enterkeyhint="done" aria-label="내용"><input class="lga" data-lga="${kf}|${i}" value="${r.amt?won(r.amt):""}" placeholder="0" inputmode="numeric" enterkeyhint="done" aria-label="금액"><button class="lgt lgk" data-lgt="${kf}|${i}|i" aria-label="지출/수입" title="지출/수입">${r.inc?"수":"지"}</button>${r.inc?'<span></span>':`<button class="lgt" data-lgt="${kf}|${i}|e" aria-label="필수/선택">${r.e||"·"}</button>`}<button class="lgt" data-lgt="${kf}|${i}|y" aria-label="고정/변동">${r.y||"·"}</button><button class="gx" data-lgdel="${kf}|${i}" aria-label="삭제">×</button></div>`;}).join("");
+  return`<div class="fld lfld" style="flex:1 1 0"><label>${lbl(k,LEDG,"가계부")}</label><div class="lgl">${rows}<div class="lgr add"><span class="plus">+</span><input class="lgn" data-lgadd="${kf}" placeholder="지출 추가 (예: 점심 8000 · 수입은 +월급 3000000)" enterkeyhint="done" aria-label="지출 또는 수입 추가"></div></div><div class="lgsum" data-lgsum="${kf}">${lgFoot(lgDayTot(k))}</div></div>`;}
+function lgTot(a,b){const o={inc:0,exp:0,E:0,C:0,Y:0,N:0,IY:0,IN:0};for(let d=a;d<=b;d=addDays(d,1))for(const l of lgRows("diary:"+d)){const r=lgParse(l),v=+r.amt||0;if(!v)continue;
+    if(r.inc){o.inc+=v;if(r.y)o["I"+r.y]+=v;}else{o.exp+=v;if(r.e)o[r.e]+=v;if(r.y)o[r.y]+=v;}}return o;}
+function lgBox(a,b,cls){const o=lgTot(a,b),row=(x,y)=>`<span>${x}</span><b>${won(y)}</b>`,df=o.inc-o.exp;
+  return`<div class="lgbox ${cls||""}"><span class="label">가계부</span>${o.inc||o.exp?`<div class="lgtot3"><span>수입</span><b class="inc">${won(o.inc)}</b><span>지출</span><b>${won(o.exp)}</b><span>차액</span><b>${df<0?"−":""}${won(Math.abs(df))}</b></div>${o.exp?`<div class="lgsub">지출</div><div class="lgkv">${row("필수",o.E)}${row("선택",o.C)}</div><div class="lgkv">${row("고정",o.Y)}${row("변동",o.N)}</div>`:""}${o.inc?`<div class="lgsub">수입</div><div class="lgkv">${row("고정",o.IY)}${row("변동",o.IN)}</div>`:""}`:'<span class="muted">기록 없음</span>'}</div>`;}
+const lgDay=d=>{const o=lgDayTot("diary:"+d);return[o.inc?`<span class="inc">+${won(o.inc)}</span>`:"",o.exp?won(o.exp):""].filter(Boolean).join(" ");};
+function bindLedger(){
+  const L=k=>lgRows(k),put=(k,a)=>setDraft(k,LEDG,a.join("\n"));
+  const dirty=el=>{const f=el.closest(".lfld");const k=el.dataset.lgn||el.dataset.lga||el.dataset.lgadd||"";const key=k.split("|")[0];if(f&&!f.querySelector("label .dot")&&isDirty(key,LEDG))f.querySelector("label").insertAdjacentHTML("beforeend",'<span class="dot"></span>');};
+  const sum=k=>{const b=document.querySelector(`[data-lgsum="${k}"]`);if(b)b.innerHTML=lgFoot(lgDayTot(k));};
+  const enter=el=>{el.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();el.blur();}};};
+  for(const el of document.querySelectorAll("[data-lgn]")){enter(el);el.oninput=()=>{const[k,i]=el.dataset.lgn.split("|");const a=L(k),r=lgParse(a[i]);r.name=el.value.trim().replace(/^\+\s*/,"");a[i]=lgLine(r);put(k,a);dirty(el);};}
+  for(const el of document.querySelectorAll("[data-lga]")){enter(el);el.oninput=()=>{const[k,i]=el.dataset.lga.split("|");const a=L(k),r=lgParse(a[i]);r.amt=el.value.replace(/[^\d]/g,"");a[i]=lgLine(r);put(k,a);sum(k);dirty(el);};
+    el.onblur=()=>{const n=el.value.replace(/[^\d]/g,"");el.value=n?won(n):"";};}
+  for(const b of document.querySelectorAll("[data-lgt]"))b.onclick=()=>{const[k,i,w]=b.dataset.lgt.split("|");const a=L(k),r=lgParse(a[i]);
+    if(w==="i"){r.inc=!r.inc;if(!r.inc&&!r.e)r.e="E";}else if(w==="e")r.e=r.e==="E"?"C":"E";else r.y=r.y==="N"?"Y":"N";a[i]=lgLine(r);put(k,a);draw();};
+  for(const b of document.querySelectorAll("[data-lgdel]"))b.onclick=()=>{const[k,i]=b.dataset.lgdel.split("|");const a=L(k);a.splice(+i,1);put(k,a);draw();};
+  for(const el of document.querySelectorAll("[data-lgadd]")){const add=()=>{const v=el.value.trim();if(!v)return;el.value="";const k=el.dataset.lgadd;const r=lgParse(v);if(!r.inc&&!r.e)r.e="E";if(!r.y)r.y="N";const a=L(k);a.push(lgLine(r));put(k,a);draw();const n=document.querySelector(`[data-lgadd="${k}"]`);if(n)n.focus();};
+    el.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();add();}};el.onblur=add;}}
+function dayPage(d,right){
+  const k="diary:"+d,t=parse(d),dn=store.notes.filter(x=>x.date===d);
+  const head=`<h1>${t.getMonth()+1}.${t.getDate()}</h1><span class="sub">${DOW[dowIdx(d)]} · ${t.getFullYear()}</span>${right?`${vslot()}${etlBtn(d)}${navHTML()}`:""}`;
+  if(!store.diary[d])return page(head,`<div style="display:grid;place-items:center;align-content:center;gap:10px"><p class="muted">이 날짜의 Diary 페이지가 없어요.</p><button class="mk-one" data-create="diary|${d}">이 날짜 페이지 만들기</button></div>`,"");
+  const body=`<div class="dday">
+    <div class="dsl sleeprow"><label class="sc"><span class="lh">${lbl(k,"Wake Up","Wake")}</span><input data-field="${k}|Wake Up" value="${esc(val(k,"Wake Up"))}" placeholder="07:00" inputmode="numeric" aria-label="Wake Up"></label><label class="sc"><span class="lh">${lbl(k,"In Bed","In Bed")}</span><input data-field="${k}|In Bed" value="${esc(val(k,"In Bed"))}" placeholder="23:30" inputmode="numeric" aria-label="In Bed"></label><span class="slp" data-hrs="${k}" title="수면 시간">${sleepH(k)}</span>${habitDots(d)}</div>
+    <div class="dmid"><div class="dcol">${gOn()?gEvBlock(d,1):fld(k,"Event","Event",1)}<div class="fld" style="flex:1.25 1 0"><label>${lbl(k,"To do","To do")}</label>${goalHTML(k,"To do","할 일 추가")}</div></div>${ledgerHTML(k)}</div>
+    <div class="dlow">${fld(k,"Log","Log",1)}${PHOTOS?photoBox(d,"dph dlp"):""}</div>
+    ${USE.notes?`<div class="dnrow" data-dnrow><div class="dnb"><span class="label" style="display:flex;align-items:center;gap:8px">Notes<button class="nplus" data-nnew="${d}" aria-label="이 날 노트 추가">+</button></span><div class="dnotes">${dn.length?dn.map(x=>`<button data-note="${x.id}">${esc(x.tag)} · ${esc(x.name)}</button>`).join(""):'<span class="muted">이 날 쓴 노트가 없어요.</span>'}</div></div></div>`:""}
+  </div>`;
+  return page(head,body,right?`<span></span><span>${t.getFullYear()}</span>`:`<span>${d.replace(/-/g,".")}</span><span></span>`);}
+function dayPages(){const d=cursor;return[dayPage(d,false),dayPage(addDays(d,1),true)];}
 
 /* ===================== NOTES ===================== */
 let notesCat=null,notesTotal=1,notesYear=new Date().getFullYear(),notesYM=todayStr().slice(0,7);
@@ -1911,7 +2012,7 @@ function draw(anim){
   document.documentElement.classList.toggle("single",single());
   for(const b of document.querySelectorAll("#tabs [data-v]"))b.setAttribute("aria-pressed",b.dataset.v===view);
   if(view==="notes"&&notesCat&&!$("pl").querySelector(".pb")){$("pl").innerHTML=page("","","");}
-  if(gOn()&&(view==="month"||view==="week"||view==="day")){const c0=view==="week"?weekStart(cursor):cursor;gNeed(view==="week"?[c0,addDays(c0,6)]:[c0]);}
+  if(gOn()&&(view==="month"||view==="week"||view==="day")){const c0=view==="week"?weekStart(cursor):cursor;gNeed(view==="week"?[c0,addDays(c0,6)]:view==="day"?[c0,addDays(c0,1)]:[c0]);}
   const[l,r]=spreadPages();$("pl").innerHTML=l;$("pr").innerHTML=r;
   if(single()){$("pl").classList.toggle("hide",side===1);$("pr").classList.toggle("hide",side===0);}else{$("pl").classList.remove("hide");$("pr").classList.remove("hide");}
   if(single()&&side===0&&!$("pl").querySelector(".nav")){$("pl").querySelector(".ph").insertAdjacentHTML("beforeend",navHTML());}
@@ -1919,7 +2020,6 @@ function draw(anim){
   const pf=$("pl").querySelector(".pf");if(pf){while(pf.children.length<2)pf.appendChild(document.createElement("span"));
     pf.children[1].innerHTML=`<button class="rld${NET.busy?" spin":""}" data-rld aria-label="옵시디언에서 다시 불러오기" title="다시 불러오기"${NET.busy?" disabled":""}>${IC.reload}</button>`;}
   if(view==="month")sqMonth();
-  if(view==="day"&&!single()){const c=$("pl").querySelector("#f-Comment"),n=$("pr").querySelector("[data-dnrow]");if(c&&n){const h=c.closest(".fld").offsetHeight;n.style.flex=`0 0 ${h}px`;}}
   bind();
 }
 function bind(){
@@ -1934,7 +2034,8 @@ function bind(){
   for(const el of document.querySelectorAll('[data-field$="|Event"]'))el.addEventListener("blur",()=>{const[k,f]=el.dataset.field.split("|");const v=el.value.split("\n").map(l=>l.trim()&&!/^\s*◦/.test(l)?"◦ "+l.trim():l).join("\n");if(v!==el.value){el.value=v;setDraft(k,f,v);}});
   for(const el of document.querySelectorAll("[data-field]"))el.oninput=()=>{const[k,f]=el.dataset.field.split("|");setDraft(k,f,el.value);
     const lab=el.closest(".fld,label");if(lab&&!lab.querySelector(".dot")&&isDirty(k,f))(lab.querySelector("label")||lab).insertAdjacentHTML("beforeend",'<span class="dot"></span>');
-    if(f==="Wake Up"||f==="In Bed"){const h=$("hrs");if(h)h.textContent=sleepH(k);}};
+    if(f==="Wake Up"||f==="In Bed"){const h=document.querySelector(`[data-hrs="${k}"]`);if(h)h.textContent=sleepH(k);}};
+  bindLedger();
   const gl=(k,f)=>val(k,f).split("\n");
   for(const c of document.querySelectorAll("[data-gcheck]"))c.onchange=()=>{const[k,f,i]=c.dataset.gcheck.split("|");const L=gl(k,f);const m=/^\s*[□▦]\s?(.*)$/.exec(L[i]);L[i]=(c.checked?"▦ ":"□ ")+(m?m[1]:L[i].trim());setDraft(k,f,L.join("\n"));c.closest(".gi").classList.toggle("done",c.checked);};
   for(const c of document.querySelectorAll("[data-gtext]")){fitGt(c);c.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();c.blur();}};c.oninput=()=>{if(/\n/.test(c.value)){const p=c.selectionStart;c.value=c.value.replace(/\n+/g," ");c.setSelectionRange(p,p);}fitGt(c);const[k,f,i]=c.dataset.gtext.split("|");const L=gl(k,f);const m=/^\s*([□▦])/.exec(L[i]);L[i]=(m?m[1]:"□")+" "+c.value;setDraft(k,f,L.join("\n"));};}
@@ -1970,7 +2071,7 @@ function move(n){
   else{const d=parse(cursor);
     if(view==="year")cursor=(d.getFullYear()+n)+"-01-01";
     else if(view==="month")cursor=fmt(new Date(d.getFullYear(),d.getMonth()+n,1));
-    else cursor=addDays(cursor,view==="week"?7*n:n);
+    else cursor=addDays(cursor,view==="week"?7*n:view==="day"?2*n:n);
     side=n>0?0:(single()?1:0);draw(n);}
 }
 /* 새 노트: 제목 · 날짜 · 태그로 옵시디언 Notes 폴더에 바로 만들고, 본문 쓰기 창을 열어요 */
