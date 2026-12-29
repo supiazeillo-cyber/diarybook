@@ -921,7 +921,7 @@ button:disabled,input:disabled{opacity:.4;cursor:default}
 .single .dmid2 .fld{min-height:120px}
 .single .dphw{flex:none;height:200px}
 .single .dlog{flex:none;min-height:60vh}
-@media (max-width:520px){.single .dmid2{grid-template-columns:minmax(0,1fr);gap:0}}
+
 
 .dmid2{grid-template-rows:minmax(0,1fr) minmax(0,1.3fr);row-gap:0}
 .dcell{display:flex;flex-direction:column;min-height:0}
@@ -931,6 +931,19 @@ button:disabled,input:disabled{opacity:.4;cursor:default}
 .dmid2 .lfld{flex:1 1 0}
 .single .dmid2{grid-template-rows:auto auto}
 .single .dcell{min-height:150px}
+
+/* 폰: Event 옆에 작은 정사각 사진, To do와 가계부는 아래에 한 줄씩 */
+@media (max-width:520px){
+.single .dmid2{grid-template-columns:minmax(0,1fr) 112px;grid-template-rows:auto auto auto;column-gap:12px;row-gap:0}
+.single .dmid2 > .dcell:nth-child(1){grid-column:1;grid-row:1;min-height:112px}
+.single .dmid2 > .dcell:nth-child(2){grid-column:2;grid-row:1;min-height:0;align-self:center;border-bottom:0}
+.single .dmid2 > .dcell:nth-child(3){grid-column:1 / -1;grid-row:2;min-height:150px;border-top:var(--hair) solid var(--line)}
+.single .dmid2 > .dcell:nth-child(4){grid-column:1 / -1;grid-row:3;min-height:170px;border-top:var(--hair) solid var(--line)}
+.single .dmid2 .dtop1{border-bottom:0}
+.single .dmid2 .dphw{height:auto;padding:6px 0}
+.single .dmid2 .dlp{width:112px;height:112px;max-height:none;aspect-ratio:1/1}
+.single .dmid2 .dcell:nth-child(1) .fld{min-height:100px}
+}
 </style>
 
 <div class="desk" id="desk">
