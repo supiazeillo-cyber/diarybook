@@ -957,6 +957,15 @@ button:disabled,input:disabled{opacity:.4;cursor:default}
 .dwkgo:hover{color:var(--ink);border-color:var(--ink)}
 .single .dwk{flex:none;max-height:none}
 .single .dwk .glist{flex:none;overflow:visible;min-height:34px}
+
+/* 폰 위클리: 맨 위 칸(To do·Log·가계부)이 내용만큼 늘어나고 페이지는 스크롤 */
+.single .pb:has(> .wcol){overflow:auto;align-content:start;align-items:start}
+.single .wcol,.single .wcol.dense{display:flex;flex-direction:column;height:auto;min-height:0}
+.single .wcol > .wbox{flex:none;min-height:118px}
+.single .wbox.goals{overflow:visible;grid-template-rows:auto auto;align-items:start}
+.single .wbox.goals > div:first-child{grid-template-rows:auto auto !important;min-height:120px}
+.single .wbox.goals .glist{overflow:visible;max-height:none}
+.single .wbox.goals .wpl{min-height:120px}
 </style>
 
 <div class="desk" id="desk">
