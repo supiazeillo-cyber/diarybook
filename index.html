@@ -944,6 +944,18 @@ button:disabled,input:disabled{opacity:.4;cursor:default}
 .single .dmid2 .dlp{width:112px;height:112px;max-height:none;aspect-ratio:1/1}
 .single .dmid2 .dcell:nth-child(1) .fld{min-height:100px}
 }
+
+/* 빨간 날(일요일·공휴일) */
+.ph h1.red,.ph .sub.red,.mcell.red .n,.mcell.red .mn,.wbox.red .d b,.wbox.red .d > span,.hd.red b,.hd.red i,.ncc.red .n,.mdow span.red{color:#D58787}
+.ph h1.red{color:#D58787}
+/* Daily 오른쪽: Weekly To do · Wake/Bed/Habit · Log · Notes */
+.dwk{flex:0 0 18%;min-height:0;display:flex;flex-direction:column;overflow:hidden;border-bottom:1px solid var(--line);padding:6px 0 8px}
+.dwk .glist{flex:1 1 0;min-height:0;overflow:auto}
+.dwkh{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.dwkgo{margin-left:auto;font-size:10px;letter-spacing:.1em;color:var(--soft);border:var(--hair) solid var(--line);border-radius:3px;padding:1px 6px;background:transparent}
+.dwkgo:hover{color:var(--ink);border-color:var(--ink)}
+.single .dwk{flex:none;max-height:none}
+.single .dwk .glist{overflow:visible}
 </style>
 
 <div class="desk" id="desk">
@@ -1560,6 +1572,11 @@ function rotDOW(sun){return sun?["SUN","MON","TUE","WED","THU","FRI","SAT"]:DOW;
 function weekKey(ws){for(let i=0;i<7;i++){const d=addDays(ws,i);if(FILES.week[d])return d;}return ws;}
 function monthRange(s){const d=parse(s);return[fmt(new Date(d.getFullYear(),d.getMonth(),1)),fmt(new Date(d.getFullYear(),d.getMonth()+1,0))];}
 function dowIdx(s){return(parse(s).getDay()+6)%7;}
+/* 공휴일(대체공휴일 포함) — 우주항공청 월력요항 기준. 일요일과 함께 빨간 날 색(#D58787)으로 표시 */
+const HOL=new Set(("2026-01-01 2026-02-16 2026-02-17 2026-02-18 2026-03-01 2026-03-02 2026-05-01 2026-05-05 2026-05-24 2026-05-25 2026-06-03 2026-06-06 2026-07-17 2026-08-15 2026-08-17 2026-09-24 2026-09-25 2026-09-26 2026-10-03 2026-10-05 2026-10-09 2026-12-25 "+
+ "2027-01-01 2027-02-06 2027-02-07 2027-02-08 2027-02-09 2027-03-01 2027-05-01 2027-05-03 2027-05-05 2027-05-13 2027-06-06 2027-07-17 2027-07-19 2027-08-15 2027-08-16 2027-09-14 2027-09-15 2027-09-16 2027-10-03 2027-10-04 2027-10-09 2027-10-11 2027-12-25 2027-12-27").split(" "));
+const isRed=s=>parse(s).getDay()===0||HOL.has(s);
+const red=s=>isRed(s)?" red":"";
 function isoWeek(s){const d=parse(s);const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+3-((d.getDay()+6)%7));const w1=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-w1)/864e5-3+((w1.getDay()+6)%7))/7);}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function emojis(t,max){const out=[];const seg=new Intl.Segmenter(undefined,{granularity:"grapheme"});for(const line of String(t||"").split("\n")){const g=[...seg.segment(line.trim())][0];if(g&&/\p{Extended_Pictographic}/u.test(g.segment))out.push(g.segment);if(out.length>=max)break;}return out;}
@@ -1679,13 +1696,13 @@ function hDot(h,ds,cls,ico){const t=todayStr(),k="hlog:"+ds,f=h.name;if(ds>t||ds
   return`<button class="${cls}${on?" on":st===1?" half":""}${dt?" dirty":""}${ds===t?" today":""}" data-habit="${ds}|${h.id}" aria-pressed="${on}" aria-label="${ds} ${esc(h.name)}"></button>`;}
 function habitWeekGrid(days){
   const t=todayStr(),WD=rotDOW(WSTART),list=hAll().filter(hVis);
-  let h=`<span class="hn hhd"></span>${days.map((d,i)=>`<span class="hd${d===t?" today":""}"><b>${parse(d).getDate()}</b><i>${WD[i].slice(0,1)}</i></span>`).join("")}<span class="hr hhd">%</span>`;
+  let h=`<span class="hn hhd"></span>${days.map((d,i)=>`<span class="hd${d===t?" today":""}${red(d)}"><b>${parse(d).getDate()}</b><i>${WD[i].slice(0,1)}</i></span>`).join("")}<span class="hr hhd">%</span>`;
   for(const hb of list){const r=hRate(hb,days[0],days[6]);h+=`<button class="hn hlink" data-hopen="${hb.id}"><span>${hIco(hb)} ${esc(hb.name)}</span></button>${days.map(d=>hDot(hb,d,"hc",1)).join("")}<span class="hr">${r==null?"—":r}</span>`;}
   return`<div class="hgrid" style="grid-template-columns:minmax(96px,2fr) repeat(7,minmax(0,1fr)) 30px">${h}</div>${list.length?"":'<p class="muted">켜 둔 습관이 없어요.</p>'}`;
 }
 function habitMonthChart(ym){
   const d=parse(ym+"-01"),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),t=todayStr(),list=hAll().filter(hVis);const dayOf=n=>fmt(new Date(d.getFullYear(),d.getMonth(),n));
-  let h=`<span class="hn hhd"></span>`;for(let n=1;n<=last;n++){const ds=dayOf(n);h+=`<span class="hd${ds===t?" today":""}"><b>${n}</b><i>${rotDOW(0)[dowIdx(ds)].slice(0,1)}</i></span>`;}h+=`<span class="hr hhd">%</span>`;
+  let h=`<span class="hn hhd"></span>`;for(let n=1;n<=last;n++){const ds=dayOf(n);h+=`<span class="hd${ds===t?" today":""}${red(ds)}"><b>${n}</b><i>${rotDOW(0)[dowIdx(ds)].slice(0,1)}</i></span>`;}h+=`<span class="hr hhd">%</span>`;
   for(const hb of list){const r=hRate(hb,dayOf(1),dayOf(last));h+=`<button class="hn hlink" data-hopen="${hb.id}"><span>${hIco(hb)} ${esc(hb.name)}</span></button>`;for(let n=1;n<=last;n++)h+=hDot(hb,dayOf(n),"hc");h+=`<span class="hr">${r==null?"—":r}</span>`;}
   return`<div class="hgrid mini" style="grid-template-columns:minmax(84px,1.6fr) repeat(${last},minmax(0,1fr)) 28px">${h}</div>${list.length?"":'<p class="muted">켜 둔 습관이 없어요.</p>'}`;
 }
@@ -1799,8 +1816,8 @@ function monthPages(){
   const[a,b]=monthRange(cursor),start=mWeekStart(a),t=todayStr(),ym=cursor.slice(0,7),d=parse(cursor);const MD=rotDOW(MSTART);
   const weeks=[];for(let ws=start;ws<=b;ws=addDays(ws,7))weeks.push(ws);const rows=weeks.length;
   const cell=dd=>{if(dd<a||dd>b)return`<div class="mcell out" aria-hidden="true"></div>`;const k="diary:"+dd;
-    if(PHOTOS&&monthMode==="photo"){const u=photoURL(dd),k=phIds(dd).length;return`<div class="mcell ph${u||k>1?" hasph":""}${dd===t?" today":""}">${k>1?phCollage(dd):u?`<img class="mimg" src="${u}" alt="${dd} 사진" loading="lazy">`:""}<button class="n" data-day="${dd}" aria-label="${dd} 데일리로 이동">${parse(dd).getDate()}</button>${phBtn(dd)}</div>`;}
-    return`<div class="mcell${dd===t?" today":""}${isDirty(k,MONTH_FIELD)?" dirty":""}"><button class="n" data-day="${dd}" aria-label="${dd} 데일리로 이동">${parse(dd).getDate()}</button>${lgDay(dd)?`<i class="mamt">${lgDay(dd)}</i>`:""}${gOn()?`<div class="mevs">${gList(dd,"month")}</div><button class="madd" data-gnew="${dd}" aria-label="${dd} 일정 추가"></button>`:store.diary[dd]?`<textarea class="mta" ${MONTH_FIELD==="Event"?`data-mev="${k}"`:`data-field="${k}|${MONTH_FIELD}"`} aria-label="${dd} ${MONTH_FIELD}">${esc(MONTH_FIELD==="Event"?evShow(val(k,MONTH_FIELD)):val(k,MONTH_FIELD))}</textarea>`:"<span></span>"}</div>`;};
+    if(PHOTOS&&monthMode==="photo"){const u=photoURL(dd),k=phIds(dd).length;return`<div class="mcell ph${u||k>1?" hasph":""}${dd===t?" today":""}${red(dd)}">${k>1?phCollage(dd):u?`<img class="mimg" src="${u}" alt="${dd} 사진" loading="lazy">`:""}<button class="n" data-day="${dd}" aria-label="${dd} 데일리로 이동">${parse(dd).getDate()}</button>${phBtn(dd)}</div>`;}
+    return`<div class="mcell${dd===t?" today":""}${red(dd)}${isDirty(k,MONTH_FIELD)?" dirty":""}"><button class="n" data-day="${dd}" aria-label="${dd} 데일리로 이동">${parse(dd).getDate()}</button>${lgDay(dd)?`<i class="mamt">${lgDay(dd)}</i>`:""}${gOn()?`<div class="mevs">${gList(dd,"month")}</div><button class="madd" data-gnew="${dd}" aria-label="${dd} 일정 추가"></button>`:store.diary[dd]?`<textarea class="mta" ${MONTH_FIELD==="Event"?`data-mev="${k}"`:`data-field="${k}|${MONTH_FIELD}"`} aria-label="${dd} ${MONTH_FIELD}">${esc(MONTH_FIELD==="Event"?evShow(val(k,MONTH_FIELD)):val(k,MONTH_FIELD))}</textarea>`:"<span></span>"}</div>`;};
   let L="",R="";
   for(const ws of weeks){L+=`<button class="wkl" data-week="${addDays(ws,MSTART)}" aria-label="${wno(ws,MSTART)}주차">W${wno(ws,MSTART)}</button>`;for(let i=0;i<4;i++)L+=cell(addDays(ws,i));}
   const mk="month:"+ym;
@@ -1809,11 +1826,11 @@ function monthPages(){
   const side=`<div class="mside" style="grid-row:1 / span ${rows};grid-column:4;grid-template-rows:auto minmax(0,1.1fr) auto minmax(0,1fr) auto">${store.month[ym]?`${hd("To do","To do")}<div style="min-height:0;overflow:auto">${goalHTML(mk,"To do","할 일 추가")}</div>${hd("Log","Log")}<div class="fld" style="border:0;padding:0;grid-template-rows:minmax(0,1fr);min-height:0"><textarea data-field="${mk}|Log" placeholder="—" aria-label="Monthly Log">${esc(val(mk,"Log"))}</textarea></div>`:`${noP}<span></span><span></span><span></span>`}${lgBox(a,b,"mlg")}</div>`;
   return[
     page(`<h1>${MONTHS[d.getMonth()]}</h1><span class="sub">${d.getFullYear()}</span>`,
-      `<div style="display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0"><div class="mdow" style="grid-template-columns:20px repeat(4,1fr)"><span></span>${MD.slice(0,4).map(x=>`<span>${x}</span>`).join("")}</div>
+      `<div style="display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0"><div class="mdow" style="grid-template-columns:20px repeat(4,1fr)"><span></span>${MD.slice(0,4).map(x=>`<span${x==="SUN"?' class="red"':""}>${x}</span>`).join("")}</div>
       <div class="mgrid" style="grid-template-columns:20px repeat(4,minmax(0,1fr));grid-template-rows:repeat(${rows},minmax(0,1fr))">${L}</div></div>`,
       `<span>${String(d.getMonth()+1).padStart(2,"0")} / ${d.getFullYear()}</span><span></span>`),
     page(`${vslot()}${etlBtn(cursor.slice(0,7)===todayStr().slice(0,7)?todayStr():cursor)}${navHTML()}`,
-      `<div style="display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0"><div class="mdow" style="grid-template-columns:repeat(3,1fr) 1.35fr">${MD.slice(4).map(x=>`<span>${x}</span>`).join("")}<span>MEMO</span></div>
+      `<div style="display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0"><div class="mdow" style="grid-template-columns:repeat(3,1fr) 1.35fr">${MD.slice(4).map(x=>`<span${x==="SUN"?' class="red"':""}>${x}</span>`).join("")}<span>MEMO</span></div>
       <div class="mgrid" style="grid-template-columns:repeat(3,minmax(0,1fr)) 1.35fr;grid-template-rows:repeat(${rows},minmax(0,1fr))">${rightMonthCells(weeks,cell)}${side}</div></div>`,
       `<span>${countLogs(a,b)}</span><span>${String(d.getMonth()+1).padStart(2,"0")} / ${d.getFullYear()}</span>`)];
 }
@@ -1824,7 +1841,7 @@ function countLogs(a,b){let n=0,days=0;for(let d=a;d<=b;d=addDays(d,1)){const c=
 function weekPages(){
   const a=weekStart(cursor),b=addDays(a,6),t=todayStr(),wkey=weekKey(a),wk="week:"+wkey,WD=rotDOW(WSTART);
   const box=i=>{const d=addDays(a,i),k="diary:"+d;const ev=val(k,"Event"),lg=val(k,"Log");const dn=store.notes.filter(x=>x.date===d);
-    return`<div class="wbox${d===t?" today":""}${isDirty(k,"Log")?" dirty":""}"><button class="d" data-day="${d}" aria-label="${d} 데일리로 이동"><b>${parse(d).getDate()}</b><span>${WD[i]}</span>${lgDay(d)?`<i class="wamt">${lgDay(d)}</i>`:""}</button><div class="c">${gOn()?`<div class="ev gwk">${gList(d,"week")}</div>`:ev?`<div class="ev">${esc(ev)}</div>`:""}${store.diary[d]?`<textarea class="wta" data-field="${k}|Log" placeholder="—" aria-label="${d} Log">${esc(lg)}</textarea>`:'<span class="muted">—</span>'}${dn.length?`<div class="wn">${dn.map(x=>`<button data-note="${x.id}">${esc([...new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(x.tag)][0]?.segment||"")} ${esc(x.name)}</button>`).join("")}</div>`:""}</div>${PHOTOS?photoBox(d,"wph"):""}</div>`;};
+    return`<div class="wbox${d===t?" today":""}${red(d)}${isDirty(k,"Log")?" dirty":""}"><button class="d" data-day="${d}" aria-label="${d} 데일리로 이동"><b>${parse(d).getDate()}</b><span>${WD[i]}</span>${lgDay(d)?`<i class="wamt">${lgDay(d)}</i>`:""}</button><div class="c">${gOn()?`<div class="ev gwk">${gList(d,"week")}</div>`:ev?`<div class="ev">${esc(ev)}</div>`:""}${store.diary[d]?`<textarea class="wta" data-field="${k}|Log" placeholder="—" aria-label="${d} Log">${esc(lg)}</textarea>`:'<span class="muted">—</span>'}${dn.length?`<div class="wn">${dn.map(x=>`<button data-note="${x.id}">${esc([...new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(x.tag)][0]?.segment||"")} ${esc(x.name)}</button>`).join("")}</div>`:""}</div>${PHOTOS?photoBox(d,"wph"):""}</div>`;};
   const goals=`<div class="wbox goals"><div style="display:grid;grid-template-rows:auto minmax(0,1fr);gap:4px;min-height:0"><div style="display:flex;gap:6px;align-items:center"><span class="label">To do</span>${isDirty(wk,"To do")?'<span class="dot"></span>':""}</div>${wkey?goalHTML(wk,"To do","할 일 추가"):`<div><p class="muted">이 주의 Planner 페이지가 없어요.</p><button class="mk-one" data-create="week|${a}">이 주 페이지 만들기</button></div>`}</div><div class="wpl"><div style="display:flex;gap:6px;align-items:center"><span class="label">Log</span>${isDirty(wk,"Log")?'<span class="dot"></span>':""}</div>${wkey?`<textarea class="wta" data-field="${wk}|Log" placeholder="—" aria-label="Weekly Log">${esc(val(wk,"Log"))}</textarea>`:""}</div>${lgBox(a,b,"wlg")}</div>`;
   return[
     page(`<h1>Week ${wno(a,WSTART)}</h1><span class="sub">${a.slice(5).replace("-",".")} – ${b.slice(5).replace("-",".")}</span>`,`<div class="wcol">${goals}${box(0)}${box(1)}${box(2)}</div>`,`<span>${MONTHS[parse(a).getMonth()].slice(0,3)} ${parse(a).getFullYear()}</span><span></span>`),
@@ -1873,16 +1890,17 @@ function bindLedger(){
   for(const el of document.querySelectorAll("[data-lgadd]")){const add=()=>{const v=el.value.trim();if(!v)return;el.value="";const k=el.dataset.lgadd;const r=lgParse(v);if(!r.inc&&!r.e)r.e="E";if(!r.y)r.y="N";const a=L(k);a.push(lgLine(r));put(k,a);draw();const n=document.querySelector(`[data-lgadd="${k}"]`);if(n)n.focus();};
     el.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();add();}};el.onblur=add;}}
 function dayPages(){
-  const d=cursor,k="diary:"+d,t=parse(d),dn=store.notes.filter(x=>x.date===d);
-  const headL=`<h1>${t.getMonth()+1}.${t.getDate()}</h1><span class="sub">${DOW[dowIdx(d)]} · ${t.getFullYear()}</span>`;
+  const d=cursor,k="diary:"+d,t=parse(d),dn=store.notes.filter(x=>x.date===d),ws=weekStart(d),wkey=weekKey(ws),wk="week:"+wkey;
+  const headL=`<h1 class="${red(d).trim()}">${t.getMonth()+1}.${t.getDate()}</h1><span class="sub${red(d)}">${DOW[dowIdx(d)]} · ${t.getFullYear()}</span>`;
   const headR=`${vslot()}${etlBtn(d)}${navHTML()}`;
   if(!store.diary[d]){const msg=`<div style="display:grid;place-items:center;align-content:center;gap:10px"><p class="muted">이 날짜의 Diary 페이지가 없어요.</p><button class="mk-one" data-create="diary|${d}">이 날짜 페이지 만들기</button></div>`;
     return[page(headL,msg,""),page(headR,"<div></div>","")];}
   const left=`<div class="dday">
-    <div class="dsl sleeprow"><label class="sc"><span class="lh">${lbl(k,"Wake Up","Wake")}</span><input data-field="${k}|Wake Up" value="${esc(val(k,"Wake Up"))}" placeholder="07:00" inputmode="numeric" aria-label="Wake Up"></label><label class="sc"><span class="lh">${lbl(k,"In Bed","In Bed")}</span><input data-field="${k}|In Bed" value="${esc(val(k,"In Bed"))}" placeholder="23:30" inputmode="numeric" aria-label="In Bed"></label><span class="slp" data-hrs="${k}" title="수면 시간">${sleepH(k)}</span>${habitDots(d)}</div>
+    <div class="dwk"><div class="dwkh"><span class="label">Weekly To do</span>${wkey&&isDirty(wk,"To do")?'<span class="dot"></span>':""}<button class="dwkgo" data-wkgo="${d}">W${isoWeek(ws)}</button></div>${wkey?goalHTML(wk,"To do","이번 주 할 일 추가"):`<div><p class="muted">이 주의 Planner 페이지가 없어요.</p><button class="mk-one" data-create="week|${ws}">이 주 페이지 만들기</button></div>`}</div>
     <div class="dmid2"><div class="dcell dtop1">${gOn()?gEvBlock(d,1):fld(k,"Event","Event",1)}</div><div class="dcell dtop1">${PHOTOS?`<div class="dphw">${photoBox(d,"dph dlp")}</div>`:""}</div><div class="dcell"><div class="fld" style="flex:1 1 0"><label>${lbl(k,"To do","To do")}</label>${goalHTML(k,"To do","할 일 추가")}</div></div><div class="dcell">${ledgerHTML(k)}</div></div>
   </div>`;
   const right=`<div class="dday">
+    <div class="dsl sleeprow"><label class="sc"><span class="lh">${lbl(k,"Wake Up","Wake")}</span><input data-field="${k}|Wake Up" value="${esc(val(k,"Wake Up"))}" placeholder="07:00" inputmode="numeric" aria-label="Wake Up"></label><label class="sc"><span class="lh">${lbl(k,"In Bed","In Bed")}</span><input data-field="${k}|In Bed" value="${esc(val(k,"In Bed"))}" placeholder="23:30" inputmode="numeric" aria-label="In Bed"></label><span class="slp" data-hrs="${k}" title="수면 시간">${sleepH(k)}</span>${habitDots(d)}</div>
     <div class="dlog">${fld(k,"Log","Log",1)}</div>
     ${USE.notes?`<div class="dnrow" data-dnrow><div class="dnb"><span class="label" style="display:flex;align-items:center;gap:8px">Notes<button class="nplus" data-nnew="${d}" aria-label="이 날 노트 추가">+</button></span><div class="dnotes">${dn.length?dn.map(x=>`<button data-note="${x.id}">${esc(x.tag)} · ${esc(x.name)}</button>`).join(""):'<span class="muted">이 날 쓴 노트가 없어요.</span>'}</div></div></div>`:""}
   </div>`;
@@ -1895,7 +1913,7 @@ function noteCal(){
   const[a,b]=monthRange(notesYM+"-01"),t=todayStr(),lead=MSTART?parse(a).getDay():dowIdx(a),g=x=>[...new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(x)][0]?.segment||"";
   let c=rotDOW(MSTART).map(x=>`<span class="ncd">${x.slice(0,1)}</span>`).join("")+`<span class="ncc out"></span>`.repeat(lead);
   for(let d=a;d<=b;d=addDays(d,1)){const ns=store.notes.filter(x=>x.date===d);
-    c+=`<div class="ncc${d===t?" today":""}${ns.length?" has":""}"><span class="n">${parse(d).getDate()}</span><span class="ne">${ns.slice(0,3).map(x=>`<button data-note="${x.id}" title="${esc(x.name)}" aria-label="${esc(x.name)}"><span class="ei">${esc(g(x.tag))}</span><span class="et">${esc(x.name)}</span></button>`).join("")}${ns.length>3?`<i>+${ns.length-3}</i>`:""}</span></div>`;}
+    c+=`<div class="ncc${d===t?" today":""}${red(d)}${ns.length?" has":""}"><span class="n">${parse(d).getDate()}</span><span class="ne">${ns.slice(0,3).map(x=>`<button data-note="${x.id}" title="${esc(x.name)}" aria-label="${esc(x.name)}"><span class="ei">${esc(g(x.tag))}</span><span class="et">${esc(x.name)}</span></button>`).join("")}${ns.length>3?`<i>+${ns.length-3}</i>`:""}</span></div>`;}
   const cnt=lead+parse(b).getDate();c+=`<span class="ncc out"></span>`.repeat((7-cnt%7)%7);
   const mon=parse(a).getMonth(),n=store.notes.filter(x=>x.date>=a&&x.date<=b).length;
   return`<section class="nsec ncals"><div class="nhead"><b>${MONTHS[mon]}</b><span>${n}</span></div><div class="ncal" style="grid-template-rows:auto repeat(${Math.ceil((lead+parse(b).getDate())/7)},minmax(0,1fr))">${c}</div></section>`;
@@ -2069,6 +2087,7 @@ function bind(){
     else if(a==="habit-home"){habitSel=null;side=0;draw(-1);}
     else if(a==="ymode"){yearMode=yearMode==="goal"?"log":"goal";try{localStorage.setItem("diarybook.yearMode",yearMode)}catch(e){}draw();}};
   for(const b of document.querySelectorAll("[data-day]"))b.onclick=()=>{if(APP==="planner")return;cursor=b.dataset.day;go("day");};
+  for(const b of document.querySelectorAll("[data-wkgo]"))b.onclick=()=>{cursor=b.dataset.wkgo;go("week");};
   for(const b of document.querySelectorAll("[data-week]"))b.onclick=()=>{if(APP==="planner"){planYM=b.dataset.week.slice(0,7);cursor=b.dataset.week;go("plan");return;}cursor=b.dataset.week;go("week");};
   for(const b of document.querySelectorAll("[data-month]"))b.onclick=()=>{cursor=b.dataset.month+"-01";if(APP==="planner"){planYM=b.dataset.month;view="";go("plan");return;}go("month");};
   for(const el of document.querySelectorAll('[data-field$="|Event"]'))el.addEventListener("blur",()=>{const[k,f]=el.dataset.field.split("|");const v=el.value.split("\n").map(l=>l.trim()&&!/^\s*◦/.test(l)?"◦ "+l.trim():l).join("\n");if(v!==el.value){el.value=v;setDraft(k,f,v);}});
@@ -2280,7 +2299,8 @@ $("today-tab").onclick=()=>{cursor=todayStr();if(APP==="planner"){planYM=todaySt
 try{document.documentElement.style.setProperty("--hair",(1/Math.min(Math.max(window.devicePixelRatio||1,1),3))+"px");}catch(e){}
 $("save").onclick=saveAll;
 $("discard").onclick=()=>{for(const k in drafts)delete drafts[k];for(const k in DBASE)delete DBASE[k];updateSave();draw();};
-let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!single())side=0;draw();},150);});
+/* 안드로이드는 키보드가 뜰 때 창 높이가 바뀌어 resize가 온다. 다시 그리면 입력칸이 사라져 키보드가 닫히므로, 너비가 바뀌었을 때만 다시 그린다. */
+let rz,rzW=innerWidth;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth===rzW)return;rzW=innerWidth;if(!single())side=0;draw();},150);});
 draw();
 if(DEMO){
 /* 설치 전: 옵시디언이 연결되지 않은 상태라 다이어리 대신 안내만 보여요. */
