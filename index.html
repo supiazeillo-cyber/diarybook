@@ -966,6 +966,18 @@ button:disabled,input:disabled{opacity:.4;cursor:default}
 .single .wbox.goals > div:first-child{grid-template-rows:auto auto !important;min-height:120px}
 .single .wbox.goals .glist{overflow:visible;max-height:none}
 .single .wbox.goals .wpl{min-height:120px}
+
+/* 폰 데일리: To do·가계부·Weekly To do가 적은 만큼 늘어나고 페이지가 길어짐 */
+.single .pb:has(> .dday){overflow:auto;align-content:start;align-items:start}
+.single .dday{height:auto;min-height:100%}
+.single .dmid2{flex:none}
+.single .dmid2 .dcell > .fld,.single .dmid2 .lfld,.single .dwk{flex:none !important;min-height:0;height:auto}
+.single .dmid2 .dcell:nth-child(3) > .fld{grid-template-rows:auto auto}
+.single .dmid2 .lgl{flex:none;overflow:visible;max-height:none;min-height:0}
+.single .dmid2 .glist,.single .dwk .glist{overflow:visible;max-height:none}
+.single .dmid2 .dcell:nth-child(3),.single .dmid2 .dcell:nth-child(4){min-height:0}
+.single .dmid2 .dcell:nth-child(3) .fld{min-height:110px}
+.single .dmid2 .lfld{min-height:120px}
 </style>
 
 <div class="desk" id="desk">
