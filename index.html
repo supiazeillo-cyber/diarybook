@@ -892,6 +892,7 @@ button:disabled,input:disabled{opacity:.4;cursor:default}
 .mamt{position:absolute;right:5px;bottom:3px;font-style:normal;font-size:9.5px;line-height:1;color:var(--soft);font-variant-numeric:tabular-nums;pointer-events:none;background:color-mix(in srgb,var(--bg) 85%,transparent);padding:1px 2px;z-index:2}
 .mcell.hasph .mamt{color:#fff;background:rgba(0,0,0,.35)}
 .mlg{border-top:var(--hair) solid var(--faint);padding-top:6px}
+.mlg .lgkv{grid-template-columns:auto minmax(0,1fr)}
 .single .wbox.goals{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .single .wlg{grid-column:1 / -1;border-left:0;padding-left:0;border-top:var(--hair) solid var(--faint);padding-top:6px}
 
@@ -955,7 +956,7 @@ button:disabled,input:disabled{opacity:.4;cursor:default}
 .dwkgo{margin-left:auto;font-size:10px;letter-spacing:.1em;color:var(--soft);border:var(--hair) solid var(--line);border-radius:3px;padding:1px 6px;background:transparent}
 .dwkgo:hover{color:var(--ink);border-color:var(--ink)}
 .single .dwk{flex:none;max-height:none}
-.single .dwk .glist{overflow:visible}
+.single .dwk .glist{flex:none;overflow:visible;min-height:34px}
 </style>
 
 <div class="desk" id="desk">
